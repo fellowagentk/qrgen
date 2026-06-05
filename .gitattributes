@@ -1,0 +1,22 @@
+* text=auto
+
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.svg text eol=lf
+
+CMakeLists.txt text eol=lf
+Doxyfile text eol=lf
+.clang-format text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+*.png binary
+*.bmp binary
+*.exe binary
+*.obj binary
+*.pdb binary
+*.ilk binary

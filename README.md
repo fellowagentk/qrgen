@@ -73,7 +73,7 @@ build/qrgen_tests.exe
 Создать QR-код из текстового файла:
 
 ```powershell
-./build/qrgen.exe --input input.txt --output result.bmp
+./build/qrgen.exe --input examples/input.txt --output result.bmp
 ```
 
 Показать справку по параметрам:
@@ -99,7 +99,7 @@ build/qrgen_tests.exe
 Входной файл и пользовательский размер изображения:
 
 ```powershell
-./build/qrgen.exe --input input.txt --output file_qr.bmp --scale 8 --border 4
+./build/qrgen.exe --input examples/input.txt --output file_qr.bmp --scale 8 --border 4
 ```
 
 Минимальная рамка и маленький размер модуля:
@@ -191,6 +191,74 @@ doxygen Doxyfile
 ```text
 docs/html/index.html
 ```
+
+## Подготовка Git-репозитория
+
+Перед первым коммитом желательно проверить сборку, тесты и документацию:
+
+```powershell
+cmake -S . -B build -G "MinGW Makefiles"
+cmake --build build
+ctest --test-dir build --output-on-failure
+doxygen Doxyfile
+```
+
+Создать локальный репозиторий и первый коммит:
+
+```powershell
+git init
+git branch -M main
+git add .
+git commit -m "Initial qrgen project"
+```
+
+Создать ветку разработки:
+
+```powershell
+git checkout -b develop
+```
+
+Если по требованиям нужна отдельная ветка для финальной подготовки, создать ее
+от `develop`, сделать изменения и затем слить обратно:
+
+```powershell
+git checkout -b feature/final-project-cleanup
+git checkout develop
+git merge feature/final-project-cleanup
+```
+
+После этого слить `develop` в `main`:
+
+```powershell
+git checkout main
+git merge develop
+```
+
+Подключить удаленный репозиторий и проверить адрес:
+
+```powershell
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git remote -v
+```
+
+Если удаленный репозиторий уже был добавлен с неправильным адресом:
+
+```powershell
+git remote set-url origin https://github.com/USERNAME/REPOSITORY.git
+git remote -v
+```
+
+Отправить ветки:
+
+```powershell
+git push -u origin main
+git push -u origin develop
+```
+
+Ошибка `Repository not found` означает, что репозиторий на GitHub еще не
+создан, указан неверный адрес или у пользователя нет доступа к приватному
+репозиторию. В этом случае нужно создать репозиторий на GitHub или исправить
+адрес командой `git remote set-url`.
 
 ## Основные модули
 
